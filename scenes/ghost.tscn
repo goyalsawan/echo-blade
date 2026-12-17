@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ghost.gd" id="1_ghost"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
+size = Vector2(56, 76)
+
+[node name="Ghost" type="Node2D"]
+script = ExtResource("1_ghost")
+
+[node name="BodyPolygon" type="Polygon2D" parent="."]
+color = Color(0.85, 0.25, 1, 0.55)
+polygon = PackedVector2Array(22, 0, -14, -16, -6, 0, -14, 16)
+
+[node name="SlashHitbox" type="Area2D" parent="."]
+position = Vector2(36, 0)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="SlashPolygon" type="Polygon2D" parent="SlashHitbox"]
+color = Color(0.95, 0.45, 1, 0.5)
+polygon = PackedVector2Array(-12, -38, 18, -28, 28, 0, 18, 28, -12, 38, 6, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlashHitbox"]
+shape = SubResource("RectangleShape2D_slash")

@@ -1,0 +1,14 @@
+# Godot 4
+.godot/
+*.translation
+
+# Android build & exports
+android/
+build/
+*.apk
+*.aab
+
+# Secrets / Keystore
+*.keystore
+*.jks
+export_presets.cfg

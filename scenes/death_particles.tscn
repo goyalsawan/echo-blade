@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/death_particles.gd" id="1_dp"]
+
+[node name="DeathParticles" type="CPUParticles2D"]
+emitting = false
+amount = 18
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 280.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color = Color(1, 0.3, 0.45, 1)
+script = ExtResource("1_dp")

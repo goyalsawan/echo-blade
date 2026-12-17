@@ -1,0 +1,146 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui.gd" id="1_ui"]
+[ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2_joy"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_ui")
+
+[node name="TopHUD" type="VBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="TimerBar" type="ProgressBar" parent="TopHUD"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="StatsRow" type="HBoxContainer" parent="TopHUD"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="WaveLabel" type="Label" parent="TopHUD/StatsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "WAVE 1"
+
+[node name="HPLabel" type="Label" parent="TopHUD/StatsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "HP 5/5"
+
+[node name="GhostLabel" type="Label" parent="TopHUD/StatsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "ECHOES 0"
+
+[node name="ScoreLabel" type="Label" parent="TopHUD/StatsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SCORE 0"
+
+[node name="CoinsLabel" type="Label" parent="TopHUD/StatsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "COINS 0"
+
+[node name="Controls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -220.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="Controls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = -40.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+
+[node name="SlashButton" type="Button" parent="Controls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -180.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "SLASH"
+
+[node name="GameOverPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -130.0
+offset_right = 180.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="GameOverPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="FinalStatsLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Reached Wave 1
+Score: 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverPanel/VBox"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "RESTART"
+
+[node name="RewardedAdButton" type="Button" parent="GameOverPanel/VBox"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "WATCH AD: +1 EXTRA GHOST"
+
+[node name="RemoveAdsButton" type="Button" parent="GameOverPanel/VBox"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "REMOVE ADS ($1.99)"
