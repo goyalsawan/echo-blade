@@ -46,13 +46,14 @@ var _card_idx: int = 0
 @onready var play_button: Button = $StartScreen/CenterVBox/PlayButton
 @onready var tutorial_button: Button = $StartScreen/CenterVBox/TutorialButton
 @onready var home_remove_ads_button: Button = $StartScreen/CenterVBox/HomeRemoveAdsButton
-@onready var help_button: Button = $TopHUD/StatsRow/HelpButton
 @onready var banner_label: Label = $BannerLabel
-@onready var skip_tutorial_button: Button = $SkipTutorialButton
+@onready var skip_tutorial_button: Button = $TopHUD/StatsRow/SkipTutorialButton
 @onready var pause_panel: PanelContainer = $PausePanel
 @onready var resume_button: Button = $PausePanel/VBox/ResumeButton
 @onready var replay_tut_button: Button = $PausePanel/VBox/ReplayTutButton
 @onready var pause_quit_button: Button = $PausePanel/VBox/PauseQuitButton
+@onready var tutorial_complete_panel: PanelContainer = $TutorialCompletePanel
+@onready var tutorial_home_button: Button = $TutorialCompletePanel/VBox/HomeButton
 
 
 func _ready() -> void:
@@ -74,10 +75,6 @@ func _ready() -> void:
 	)
 	home_remove_ads_button.pressed.connect(func(): remove_ads_pressed.emit())
 	quit_button.pressed.connect(func(): quit_pressed.emit())
-	help_button.pressed.connect(func():
-		pause_panel.visible = true
-		get_tree().paused = true
-	)
 	resume_button.pressed.connect(func():
 		pause_panel.visible = false
 		get_tree().paused = false
@@ -92,6 +89,10 @@ func _ready() -> void:
 		quit_pressed.emit()
 	)
 	skip_tutorial_button.pressed.connect(func():
+		skip_tutorial_pressed.emit()
+	)
+	tutorial_home_button.pressed.connect(func():
+		tutorial_complete_panel.visible = false
 		skip_tutorial_pressed.emit()
 	)
 
@@ -112,6 +113,12 @@ func hide_banner() -> void:
 
 func set_skip_tutorial_visible(show_skip: bool) -> void:
 	skip_tutorial_button.visible = show_skip
+
+
+func show_tutorial_complete() -> void:
+	hide_banner()
+	skip_tutorial_button.visible = false
+	tutorial_complete_panel.visible = true
 
 
 func show_home_screen() -> void:

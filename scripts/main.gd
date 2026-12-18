@@ -188,17 +188,33 @@ func _on_tutorial_enemy_died(pos: Vector2) -> void:
 		ghost.setup(recorded)
 	player.reset_for_new_loop(ARENA_CENTER)
 	SfxManager.play_loop_reset()
-	ui.show_banner("THIS IS YOUR ECHO! It replays your past moves.", 2.5)
+	ui.show_banner("YOUR ECHO! Fight alongside it for 10s!", 10.0)
+	for i in 2:
+		var e := enemy_scene.instantiate()
+		e.speed = 80.0
+		e.global_position = _random_edge_position()
+		e.died.connect(_on_enemy_died)
+		enemies_container.add_child(e)
 	_refresh_hud()
-	get_tree().create_timer(2.5).timeout.connect(func():
+	get_tree().create_timer(10.0).timeout.connect(func():
 		if _tutorial_step == 3:
-			_tutorial_step = 0
-			SaveManager.set_tutorial_done(true)
-			ui.set_skip_tutorial_visible(false)
-			loop_time_left = LOOP_DURATION
-			_spawn_wave(wave)
-			_refresh_hud()
+			_tutorial_step = 4
+			ui.show_banner("DODGE & SLASH! Orange enemies shoot bolts!")
+			var ranged := ranged_enemy_scene.instantiate()
+			ranged.global_position = ARENA_CENTER + Vector2(0, -260)
+			ranged.died.connect(_on_tutorial_ranged_died)
+			enemies_container.add_child(ranged)
 	)
+
+
+func _on_tutorial_ranged_died(pos: Vector2) -> void:
+	_on_enemy_died(pos)
+	if _tutorial_step == 4:
+		_tutorial_step = 0
+		_is_started = false
+		SaveManager.set_tutorial_done(true)
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+		ui.show_tutorial_complete()
 
 
 func _skip_tutorial() -> void:

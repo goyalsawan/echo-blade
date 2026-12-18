@@ -53,11 +53,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "COINS 0"
 
-[node name="HelpButton" type="Button" parent="TopHUD/StatsRow"]
-custom_minimum_size = Vector2(38, 34)
+[node name="SkipTutorialButton" type="Button" parent="TopHUD/StatsRow"]
+visible = false
+custom_minimum_size = Vector2(68, 34)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "?"
+theme_override_font_sizes/font_size = 18
+text = "SKIP"
 
 [node name="BannerLabel" type="Label" parent="."]
 visible = false
@@ -73,19 +74,6 @@ theme_override_font_sizes/font_size = 24
 text = "STEP 1: Move!"
 horizontal_alignment = 1
 autowrap_mode = 2
-
-[node name="SkipTutorialButton" type="Button" parent="."]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -70.0
-offset_top = 204.0
-offset_right = 70.0
-offset_bottom = 242.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 18
-text = "SKIP"
 
 [node name="Controls" type="Control" parent="."]
 layout_mode = 3
@@ -306,6 +294,45 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "QUIT"
+
+[node name="TutorialCompletePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="TutorialCompletePanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="TutorialCompletePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "TUTORIAL COMPLETE!"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="TutorialCompletePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Congrats! You've mastered the 10-second Echo loop."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HomeButton" type="Button" parent="TutorialCompletePanel/VBox"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "HOME"
 
 [node name="RewardedAdButton" type="Button" parent="GameOverPanel/VBox"]
 custom_minimum_size = Vector2(260, 48)
