@@ -89,15 +89,12 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(amount: int = 1) -> void:
-	if _invuln_timer > 0.0 or hp <= 0:
+	if _invuln_timer > 0.0:
 		return
-	hp = max(0, hp - amount)
 	_invuln_timer = invuln_duration
 	SfxManager.play_player_hit()
 	_trigger_hit_flash()
 	hp_changed.emit(hp, max_hp)
-	if hp <= 0:
-		died.emit()
 
 
 func _trigger_hit_flash() -> void:

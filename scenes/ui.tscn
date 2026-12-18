@@ -53,6 +53,40 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "COINS 0"
 
+[node name="HelpButton" type="Button" parent="TopHUD/StatsRow"]
+custom_minimum_size = Vector2(38, 34)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "?"
+
+[node name="BannerLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 126.0
+offset_right = -24.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "STEP 1: Move!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SkipTutorialButton" type="Button" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 204.0
+offset_right = 70.0
+offset_bottom = 242.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "SKIP"
+
 [node name="Controls" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 12
@@ -130,6 +164,148 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "RESTART"
+
+[node name="StartScreen" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0392157, 0.0784314, 0.92)
+
+[node name="QuitButton" type="Button" parent="StartScreen"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 20
+text = "QUIT"
+
+[node name="HomeStatsLabel" type="Label" parent="StartScreen"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 28.0
+offset_right = -24.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "BEST: 0  |  COINS: 0"
+horizontal_alignment = 2
+
+[node name="CenterVBox" type="VBoxContainer" parent="StartScreen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -240.0
+offset_right = 260.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="StartScreen/CenterVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "ECHO BLADE"
+horizontal_alignment = 1
+
+[node name="TaglineLabel" type="Label" parent="StartScreen/CenterVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9, 1, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "10-Second Neon Loop Arcade"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="StartScreen/CenterVBox"]
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "PLAY"
+
+[node name="TutorialButton" type="Button" parent="StartScreen/CenterVBox"]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "TUTORIAL"
+
+[node name="HomeRemoveAdsButton" type="Button" parent="StartScreen/CenterVBox"]
+custom_minimum_size = Vector2(240, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "REMOVE ADS ($1.99)"
+
+[node name="ControlsHint" type="Label" parent="StartScreen"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 0.75)
+theme_override_font_sizes/font_size = 16
+text = "Move: WASD / Joystick  •  Slash: Space / Button"
+horizontal_alignment = 1
+
+[node name="PausePanel" type="PanelContainer" parent="."]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -150.0
+offset_right = 180.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PausePanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="PauseTitle" type="Label" parent="PausePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "RESUME"
+
+[node name="ReplayTutButton" type="Button" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "REPLAY TUTORIAL"
+
+[node name="PauseQuitButton" type="Button" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "QUIT"
 
 [node name="RewardedAdButton" type="Button" parent="GameOverPanel/VBox"]
 custom_minimum_size = Vector2(260, 48)

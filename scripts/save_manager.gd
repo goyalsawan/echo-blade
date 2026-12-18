@@ -5,6 +5,7 @@ const SAVE_PATH: String = "user://save.json"
 var high_score: int = 0
 var coins: int = 0
 var ads_removed: bool = false
+var tutorial_done: bool = false
 
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func load_data() -> void:
 		high_score = int(parsed.get("high_score", 0))
 		coins = int(parsed.get("coins", 0))
 		ads_removed = bool(parsed.get("ads_removed", false))
+		tutorial_done = bool(parsed.get("tutorial_done", false))
 
 
 func save_data() -> void:
@@ -29,6 +31,7 @@ func save_data() -> void:
 		"high_score": high_score,
 		"coins": coins,
 		"ads_removed": ads_removed,
+		"tutorial_done": tutorial_done,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file != null:
@@ -50,4 +53,9 @@ func add_coins(amount: int) -> void:
 
 func set_ads_removed(removed: bool) -> void:
 	ads_removed = removed
+	save_data()
+
+
+func set_tutorial_done(done: bool) -> void:
+	tutorial_done = done
 	save_data()

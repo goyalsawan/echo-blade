@@ -6,12 +6,15 @@ const ARENA_SIZE: Vector2 = Vector2(720.0, 1280.0)
 
 @export var ghost_scene: PackedScene = preload("res://scenes/ghost.tscn")
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
+@export var ranged_enemy_scene: PackedScene = preload("res://scenes/ranged_enemy.tscn")
 @export var death_particles_scene: PackedScene = preload("res://scenes/death_particles.tscn")
 
 var wave: int = 1
 var score: int = 0
 var loop_time_left: float = LOOP_DURATION
 var is_game_over: bool = false
+var _is_started: bool = false
+var _tutorial_step: int = 0
 var _shake_strength: float = 0.0
 var _bonus_ghost_pending: bool = false
 
@@ -28,14 +31,20 @@ func _ready() -> void:
 	ui.slash_pressed.connect(player.trigger_slash)
 	ui.joystick_moved.connect(player.set_joystick_input)
 	ui.restart_pressed.connect(_restart_game)
+	ui.play_pressed.connect(_start_game)
+	ui.quit_pressed.connect(func(): get_tree().quit())
+	ui.replay_tutorial_pressed.connect(_replay_tutorial)
+	ui.skip_tutorial_pressed.connect(_skip_tutorial)
 	ui.rewarded_ad_pressed.connect(MonetizationManager.show_rewarded_ad)
 	ui.remove_ads_pressed.connect(MonetizationManager.purchase_remove_ads)
 	MonetizationManager.rewarded_ad_completed.connect(_on_rewarded_ad_completed)
 	MonetizationManager.ads_removed_purchased.connect(_on_ads_removed_purchased)
-	_start_game()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	_refresh_hud()
 
 
 func _start_game() -> void:
+	_is_started = true
 	is_game_over = false
 	wave = 1
 	score = 0
@@ -52,7 +61,15 @@ func _start_game() -> void:
 		_bonus_ghost_pending = false
 		_spawn_bonus_ghost()
 	ui.hide_game_over()
-	_spawn_wave(wave)
+	if not SaveManager.tutorial_done:
+		_tutorial_step = 1
+		ui.show_banner("STEP 1: Drag joystick (or WASD) to MOVE!")
+		ui.set_skip_tutorial_visible(true)
+	else:
+		_tutorial_step = 0
+		ui.hide_banner()
+		ui.set_skip_tutorial_visible(false)
+		_spawn_wave(wave)
 	_refresh_hud()
 
 
@@ -66,7 +83,20 @@ func _physics_process(delta: float) -> void:
 	else:
 		camera.offset = Vector2.ZERO
 
-	if is_game_over:
+	if not _is_started or is_game_over:
+		return
+
+	if _tutorial_step == 1:
+		if player.global_position.distance_to(ARENA_CENTER) > 60.0:
+			_tutorial_step = 2
+			ui.show_banner("STEP 2: Tap SLASH (or Space) to defeat the enemy!")
+			var dummy := enemy_scene.instantiate()
+			dummy.speed = 65.0
+			dummy.global_position = ARENA_CENTER + Vector2(0, -220)
+			dummy.died.connect(_on_tutorial_enemy_died)
+			enemies_container.add_child(dummy)
+		return
+	elif _tutorial_step > 1:
 		return
 
 	loop_time_left -= delta
@@ -92,6 +122,7 @@ func _trigger_loop_reset() -> void:
 	loop_time_left = LOOP_DURATION
 	SfxManager.play_loop_reset()
 	_add_shake(5.0)
+	ui.show_banner("WAVE %d — ECHO SPAWNED!" % wave, 2.0)
 	_spawn_wave(wave)
 	_refresh_hud()
 
@@ -99,7 +130,8 @@ func _trigger_loop_reset() -> void:
 func _spawn_wave(wave_num: int) -> void:
 	var count := 3 + wave_num * 2
 	for i in count:
-		var enemy := enemy_scene.instantiate()
+		var use_ranged := wave_num >= 2 and randf() < 0.3
+		var enemy := ranged_enemy_scene.instantiate() if use_ranged else enemy_scene.instantiate()
 		enemy.global_position = _random_edge_position()
 		enemy.died.connect(_on_enemy_died)
 		enemies_container.add_child(enemy)
@@ -146,12 +178,53 @@ func _add_shake(amount: float) -> void:
 	_shake_strength = min(14.0, _shake_strength + amount)
 
 
-func _restart_game() -> void:
+func _on_tutorial_enemy_died(pos: Vector2) -> void:
+	_on_enemy_died(pos)
+	_tutorial_step = 3
+	var recorded: Array[Dictionary] = player.get_recorded_frames()
+	if recorded.size() > 0:
+		var ghost := ghost_scene.instantiate()
+		ghosts_container.add_child(ghost)
+		ghost.setup(recorded)
+	player.reset_for_new_loop(ARENA_CENTER)
+	SfxManager.play_loop_reset()
+	ui.show_banner("THIS IS YOUR ECHO! It replays your past moves.", 2.5)
+	_refresh_hud()
+	get_tree().create_timer(2.5).timeout.connect(func():
+		if _tutorial_step == 3:
+			_tutorial_step = 0
+			SaveManager.set_tutorial_done(true)
+			ui.set_skip_tutorial_visible(false)
+			loop_time_left = LOOP_DURATION
+			_spawn_wave(wave)
+			_refresh_hud()
+	)
+
+
+func _skip_tutorial() -> void:
+	_tutorial_step = 0
+	_is_started = false
+	SaveManager.set_tutorial_done(true)
+	for child in ghosts_container.get_children():
+		child.queue_free()
+	for child in enemies_container.get_children():
+		child.queue_free()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	player.reset_full(ARENA_CENTER)
+	ui.show_home_screen()
+
+
+func _replay_tutorial() -> void:
+	SaveManager.set_tutorial_done(false)
 	_start_game()
 
 
 func _on_rewarded_ad_completed() -> void:
 	_bonus_ghost_pending = true
+	_start_game()
+
+
+func _restart_game() -> void:
 	_start_game()
 
 
